@@ -1,12 +1,14 @@
 # Dúplex H
 
-[**Iniciar la visita en 3D**](https://frmoisesfr.github.io/casa/)
+[**Iniciar la visita en 3D**](https://frmoisesfr.github.io/casa/?v=7)
 
-Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 35 MB.
+Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 38 MB.
 
 ![Salón del dúplex](salon.jpg)
 
-Prueba a cambiar de día a noche desde el salón para ver la luz bajo la balda del televisor. En la cocina, la lámpara de fibras y la iluminación de la encimera se controlan con **Luz**. Las nuevas luminarias de lectura se encienden junto con las demás luces de su dormitorio.
+Desplázate frente al espejo del baño de arriba para ver la escalera desde distintos ángulos. En el salón, fíjate en el reflejo del cuadro en el televisor y prueba **Noche** y **Luz** para comparar la luz de la ventana con la de las lámparas.
+
+Las sombras de los muebles y las ocho vistas que alimentan los reflejos se calculan de antemano para reducir el trabajo del móvil. Los reflejos cambian con tu posición y con la luz de la estancia. Las puertas conservan su posición original en los reflejos.
 
 ## Móvil y tableta
 
