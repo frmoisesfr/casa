@@ -2,7 +2,7 @@
 
 [**Iniciar la visita en 3D**](https://frmoisesfr.github.io/casa/)
 
-Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 35 MB.
+Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 34 MB.
 
 ![Salón del dúplex](salon.jpg)
 
@@ -16,6 +16,8 @@ Usa el joystick para caminar. Desliza otro dedo por la vista para mirar mientras
 - Dentro de **Plano**, toca **Joystick** para cambiar los controles de lado. El navegador recuerda el lado, la sensibilidad y el campo de visión si permite el almacenamiento local.
 
 El modo se selecciona automáticamente. También puedes elegir [controles táctiles](https://frmoisesfr.github.io/casa/?tactil=1) o [teclado y ratón](https://frmoisesfr.github.io/casa/?tactil=0).
+
+La visita intenta alcanzar 60 fotogramas por segundo mientras caminas o giras la cámara. Si el dispositivo va justo de potencia, Unity reduce temporalmente la resolución de la escena 3D. El plano y los controles conservan su nitidez. Cuando te detienes o abres el plano, la escena se redibuja con menos frecuencia para reducir la carga gráfica.
 
 ## Ordenador
 

@@ -13,7 +13,7 @@ h1{font:normal clamp(48px,7vw,100px)/1.07 Georgia,serif;margin:23px 0}
 p{font-size:16px;line-height:1.75;color:#f6f1e4}footer{margin-top:42px;font-size:13px;font-weight:500;letter-spacing:.5px}
 .track{margin:12px 0;background:#ffffff42;height:3px}#bar{background:#ffbf7e;height:100%;width:0;transition:width .25s}#percent{float:right}#err{color:white;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="tactil.css?v=4">
+<link rel="stylesheet" href="tactil.css?v=5">
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="0" aria-label="Recorrido de la vivienda en primera persona"></canvas>
@@ -22,14 +22,14 @@ p{font-size:16px;line-height:1.75;color:#f6f1e4}footer{margin-top:42px;font-size
 <p>Recorre las tres plantas con <b>WASD</b> y el ratón.<br>Usa <b>E</b> para abrir puertas y <b>L</b> para cambiar la luz.<br>Pulsa <b>M</b> para consultar el plano.</p>
 <footer><span id="percent"></span><span id="state">Preparando la vivienda</span><div class="track"><div id="bar"></div></div><div id="err"></div></footer>
 </section></main>
-<script src="tactil.js?v=4"></script>
-<script src="Build/WebGL.loader.js?v=3"></script>
+<script src="tactil.js?v=5"></script>
+<script src="Build/WebGL.loader.js?v=5"></script>
 <script>
 const cv=document.getElementById("unity-canvas"), cover=document.getElementById("cover");
 function fail(e){document.getElementById('state').textContent="No se ha podido iniciar la visita";document.getElementById("err").textContent=String(e)}
 function loadTour(){
 createUnityInstance(cv,{
-dataUrl:"Build/WebGL.data.unityweb?v=3",frameworkUrl:"Build/WebGL.framework.js.unityweb?v=3",codeUrl:"Build/WebGL.wasm.unityweb?v=3",
+dataUrl:"Build/WebGL.data.unityweb?v=5",frameworkUrl:"Build/WebGL.framework.js.unityweb?v=5",codeUrl:"Build/WebGL.wasm.unityweb?v=5",
 streamingAssetsUrl:"StreamingAssets",companyName:"Casa",productName:"Duplex H",productVersion:"3.0",devicePixelRatio:window.duplexUI?Math.min(devicePixelRatio,1.4,Math.sqrt(1000000/(innerWidth*innerHeight))):Math.min(devicePixelRatio,1.35)
 },p=>{let n=Math.round(100*p);document.getElementById("percent").textContent=n+' %';document.getElementById("bar").style.width=n+"%";if(p>.89)document.getElementById("state").textContent="Preparando la iluminación"}).then(instance=>{
 if(window.duplexUI)window.duplexUI.iniciar();cover.style.opacity=0;cover.style.pointerEvents="none";setTimeout(()=>cover.remove(),600);if(!window.duplexUI)cv.focus();
