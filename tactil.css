@@ -1,0 +1,110 @@
+.movil,.movil body{width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
+.movil canvas,.movil main,#tacto{height:100%;height:100dvh}
+.movil canvas{pointer-events:none}
+.movil main{z-index:5;pointer-events:none;padding-left:max(7vw,calc(env(safe-area-inset-left) + 16px))}
+.movil main p{font-size:16px;line-height:1.55;text-wrap:pretty}
+.movil main small{font-size:11px;letter-spacing:2px}
+@media(max-height:460px){
+  .movil main{padding-block:14px}
+  .movil main section{width:min(78vw,510px)}
+  .movil main h1{font-size:46px;margin:12px 0}
+  .movil main footer{margin-top:20px}
+  .movil main p{font-size:14px}
+}
+#tacto{
+  --oro:#ffcf95;--tinta:#0b292b;--mar:#113436;--papel:#fff7e9;
+  --arriba:calc(14px + env(safe-area-inset-top,0px));
+  --abajo:calc(18px + env(safe-area-inset-bottom,0px));
+  --izq:calc(16px + env(safe-area-inset-left,0px));
+  --der:calc(16px + env(safe-area-inset-right,0px));
+  --diam:clamp(112px,32vmin,154px);
+  position:fixed;inset:0;z-index:3;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--papel);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;overflow:hidden
+}
+#tacto[hidden],#tacto [hidden]{display:none!important}
+#tacto button{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;min-width:46px;cursor:pointer;touch-action:manipulation;font:inherit;font-weight:650;
+  color:inherit;background:transparent;border:0;border-radius:16px;padding:0 12px;transition:transform .12s}
+#tacto button>*{pointer-events:none}
+#tacto button:active,#tacto button.pulsado{transform:scale(.94)}
+#tacto svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#tacto .cristal,#tacto #mensaje{
+  border:1px solid #ffffff36;background:rgba(7,33,35,.89);box-shadow:0 3px 14px #081e2121;border-radius:17px
+}
+#mirar{position:absolute;inset:0;touch-action:none}
+#tacto .top{position:absolute;top:var(--arriba);left:var(--izq);right:var(--der);display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+#tacto #donde{padding:9px 16px;display:grid;gap:3px}
+#nivel{font-size:10px;line-height:1;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--oro)}
+#estancia{font-size:15px;letter-spacing:-.25px}
+#tacto #plano{pointer-events:auto;color:var(--papel);padding-inline:15px}
+#tacto #plano svg{color:var(--oro)}
+#punto{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 0 1px #14211f70;transform:translate(-50%,-50%);pointer-events:none}
+#ayuda,#mensaje{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;
+  padding:10px 15px;max-width:85vw;text-align:center;font-size:13px;font-weight:600;white-space:nowrap}
+#tacto #ayuda{top:calc(50% + 24px);display:flex;align-items:center;gap:10px}
+#tacto #ayuda svg{color:var(--oro)}
+#tacto #mensaje{top:calc(var(--arriba) + 65px);white-space:normal;width:max-content}
+#palanca{touch-action:none;position:absolute;bottom:var(--abajo);left:var(--izq);
+  width:var(--diam);height:var(--diam);border-radius:50%;border:2px solid #fff9ea9e;
+  box-shadow:0 4px 16px #04222230,inset 0 0 20px #0001;
+  background:radial-gradient(circle,#092e3070 44%,#092e30a6 45%);display:grid;place-items:center}
+#palanca.uso{border-color:var(--oro)}
+#tacto #palanca svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:2.6;pointer-events:none}
+#mando{width:40%;height:40%;border-radius:50%;background:var(--papel);pointer-events:none;box-shadow:0 3px 9px #0f292954,inset 0 -3px 1px #261d181c}
+.uso #mando{background:var(--oro)}
+#acciones{position:absolute;bottom:var(--abajo);right:var(--der);display:grid;justify-items:end;gap:10px;pointer-events:none}
+#acciones button{pointer-events:auto;touch-action:none}
+#acciones .pareja{display:flex;gap:9px}
+#tacto .pareja button{width:66px;height:66px;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.1px;border-radius:22px}
+#tacto #luz[aria-pressed=true]{color:var(--oro);border-color:#ffcf95ba}
+#tacto #luz[aria-pressed=true] svg{fill:#ffce9555}
+#tacto #puerta{min-width:141px;max-width:48vw;min-height:56px;padding:8px 13px;background:var(--oro);color:var(--tinta);gap:10px;box-shadow:0 3px 15px #27180430;justify-content:flex-start}
+#puerta span{display:grid;text-align:left;gap:1px;min-width:0}
+#puerta small{display:block;text-transform:none;font-weight:500;letter-spacing:0;font-size:12px;color:#433323;white-space:normal}
+#mapa{position:absolute;inset:0;background:#061b1dc4;display:grid;place-items:center;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#mapa .panel{background:var(--tinta);border:1px solid #fff2;border-radius:24px;
+  width:100%;max-width:740px;height:100%;max-height:730px;padding:12px;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;
+  position:absolute;inset:var(--arriba) var(--der) var(--abajo) var(--izq);margin:auto;width:auto;height:auto}
+#mapa .cabecera{display:flex;justify-content:space-between;align-items:center}
+#mapa h2{margin:0 0 0 4px;font:normal 25px/1.1 Georgia,serif}
+#mapa #volver{background:#ffffff16;border-radius:50%}
+#mapa nav{display:grid;grid-template-columns:repeat(3,1fr);background:#041e1e;border-radius:14px;padding:3px;gap:2px}
+#mapa nav button{border-radius:11px;padding:0 3px;min-height:44px;font-size:clamp(11px,3.3vw,14px)}
+#mapa nav button[aria-pressed=true]{background:var(--oro);color:var(--tinta)}
+.cuerpo{display:grid;grid-template-columns:40% minmax(0,1fr);gap:10px;min-height:0}
+.lamina{background:#eae7df;border-radius:14px;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden}
+#dibujo{position:relative}
+#planta{display:block;width:100%;height:100%;pointer-events:none}
+#aqui{position:absolute;box-sizing:border-box;width:16px;height:16px;background:#d65221;border:3px solid white;box-shadow:0 1px 5px #0006;border-radius:50%}
+#aqui:before{content:"";position:absolute;left:0;top:-12px;border:5px solid transparent;border-top:0;border-bottom:8px solid #a93c19}
+#destinos{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+#mapa #destinos button{background:#ffffff0f;border:1px solid #ffffff0f;justify-content:space-between;min-height:46px;flex-shrink:0;
+  padding:8px 10px;text-align:left;font-size:clamp(12px,3.4vw,14px);border-radius:12px;font-weight:550;gap:2px;touch-action:pan-y}
+#destinos button svg{width:16px;color:var(--oro)}
+.ajustes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:2px 6px}
+.ajustes label{font-size:12px;color:#e9e9de;font-weight:600}
+.ajustes input{display:block;width:100%;accent-color:var(--oro);height:30px;margin:3px 0 0;touch-action:none}
+@media(orientation:landscape) and (max-height:630px){
+  #tacto{--arriba:calc(9px + env(safe-area-inset-top,0px));--abajo:calc(10px + env(safe-area-inset-bottom,0px))}
+  #mapa .panel{grid-template-columns:32% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:7px 12px;padding:9px}
+  #mapa .cabecera{grid-column:1;grid-row:1}
+  #mapa h2{font-size:20px}
+  #mapa nav{grid-column:2;grid-row:1}
+  #mapa .cuerpo{display:contents}
+  #mapa .lamina{grid-column:1;grid-row:2/4}
+  #mapa #destinos{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;align-content:start}
+  #mapa .ajustes{grid-column:2;grid-row:3}
+  #mapa #destinos button{font-size:13px}
+  #tacto #ayuda{top:calc(50% + 14px)}
+  #tacto #mensaje{top:var(--arriba);max-width:37vw}
+}
+@media(max-width:370px),(max-height:360px){
+  #tacto{--diam:104px}
+  #tacto .pareja button{width:58px;height:57px;border-radius:18px}
+  #tacto #puerta{min-width:125px;min-height:49px}
+  #mapa h2{font-size:19px}
+  #mapa .panel{padding:8px;gap:7px}
+}

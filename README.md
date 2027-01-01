@@ -2,9 +2,23 @@
 
 [**Iniciar la visita en 3D**](https://frmoisesfr.github.io/casa/)
 
-Recorre las tres plantas desde un navegador de escritorio con WebGL 2. La primera carga descarga unos 35 MB. Haz clic dentro de la ventana para empezar.
+Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 35 MB.
 
 ![Salón del dúplex](salon.jpg)
+
+## Móvil y tableta
+
+Usa el joystick de la izquierda para caminar. Desliza otro dedo por la vista para mirar mientras avanzas. Puedes jugar en vertical o en horizontal.
+
+- Acércate a una puerta para que aparezca **Abrir** o **Cerrar**.
+- Pulsa **Luz** para controlar la iluminación de la estancia y **Noche** o **Día** para cambiar la luz exterior.
+- Abre **Plano** para ver tu posición, saltar a uno de los 15 destinos y ajustar la sensibilidad y el campo de visión.
+
+El modo se selecciona automáticamente. También puedes elegir [controles táctiles](https://frmoisesfr.github.io/casa/?tactil=1) o [teclado y ratón](https://frmoisesfr.github.io/casa/?tactil=0).
+
+## Ordenador
+
+Haz clic dentro de la ventana para empezar.
 
 | Control | Acción |
 | --- | --- |
