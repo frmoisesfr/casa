@@ -2,9 +2,11 @@
 
 [**Iniciar la visita en 3D**](https://frmoisesfr.github.io/casa/)
 
-Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 34 MB.
+Recorre las tres plantas en móvil, tableta u ordenador con un navegador compatible con WebGL 2. La primera carga descarga unos 35 MB.
 
 ![Salón del dúplex](salon.jpg)
+
+Prueba a cambiar de día a noche desde el salón para ver la luz bajo la balda del televisor. En la cocina, la lámpara de fibras y la iluminación de la encimera se controlan con **Luz**. Las nuevas luminarias de lectura se encienden junto con las demás luces de su dormitorio.
 
 ## Móvil y tableta
 
