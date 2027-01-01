@@ -8,11 +8,12 @@ Recorre las tres plantas en móvil, tableta u ordenador con un navegador compati
 
 ## Móvil y tableta
 
-Usa el joystick de la izquierda para caminar. Desliza otro dedo por la vista para mirar mientras avanzas. Puedes jugar en vertical o en horizontal.
+Usa el joystick para caminar. Desliza otro dedo por la vista para mirar mientras avanzas. Puedes jugar en vertical o en horizontal. Si tu navegador admite la pantalla completa, pulsa el icono de las cuatro esquinas junto a **Plano** para entrar o salir.
 
 - Acércate a una puerta para que aparezca **Abrir** o **Cerrar**.
 - Pulsa **Luz** para controlar la iluminación de la estancia y **Noche** o **Día** para cambiar la luz exterior.
 - Abre **Plano** para ver tu posición, saltar a uno de los 15 destinos y ajustar la sensibilidad y el campo de visión.
+- Dentro de **Plano**, toca **Joystick** para cambiar los controles de lado. El navegador recuerda el lado, la sensibilidad y el campo de visión si permite el almacenamiento local.
 
 El modo se selecciona automáticamente. También puedes elegir [controles táctiles](https://frmoisesfr.github.io/casa/?tactil=1) o [teclado y ratón](https://frmoisesfr.github.io/casa/?tactil=0).
 

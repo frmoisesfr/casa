@@ -6,6 +6,9 @@
   document.documentElement.classList.add('movil');
   document.querySelector('#cover p').innerHTML='Mueve el <b>joystick</b> para caminar y desliza otro dedo para mirar. Toca <b>Plano</b> para ir a cualquier estancia.';
   const iconos={
+    ampliar:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>',
+    reducir:'<path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>',
+    cambiar:'<path d="M4 8h16l-4-4M20 16H4l4 4"/>',
     plano:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>',
     foco:'<path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 20h4m-3 2h2"/>',
     luna:'<path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10z"/>',
@@ -24,7 +27,10 @@
     <div id="mirar" aria-label="Desliza un dedo para mirar"></div>
     <div class="top">
       <div id="donde" class="cristal"><span id="nivel"></span><strong id="estancia"></strong></div>
-      <button id="plano" class="cristal">${svg('plano')}Plano</button>
+      <div class="herramientas">
+        <button id="pantalla" class="cristal" hidden></button>
+        <button id="plano" class="cristal">${svg('plano')}Plano</button>
+      </div>
     </div>
     <div id="punto"></div>
     <div id="ayuda" class="cristal">${svg('dedo')}Desliza para mirar</div>
@@ -49,6 +55,7 @@
           <div id="destinos" aria-label="Ir a una estancia"></div>
         </div>
         <div class="ajustes">
+          <button id="lado"><span>Joystick</span><strong></strong></button>
           <label>Sensibilidad<input id="giro" type="range" min="0.45" max="2" step="0.05" value="1"></label>
           <label>Campo de visión<input id="vision" type="range" min="48" max="88" value="72"></label>
         </div>
@@ -62,11 +69,61 @@
   let nivel=1,plano=1,posX=0,posZ=0,angulo=0,iniciado=false,conEstado=false;
   const aviso=el('ayuda');
   const ocultar=()=>aviso.hidden=true;
+  const clave='duplexH.controles.v1';
+  const giro=el('giro'),vision=el('vision'),lado=el('lado');
+  function colocar(derecha){
+    root.classList.toggle('derecha',derecha);
+    lado.querySelector('strong').innerHTML=(derecha?'Der.':'Izq.')+svg('cambiar');
+    lado.setAttribute('aria-label',derecha?'Mover el joystick a la izquierda':'Mover el joystick a la derecha');
+  }
+  function guardar(){
+    try{
+      localStorage.setItem(clave,JSON.stringify({derecha:root.classList.contains('derecha'),
+        giro:giro.valueAsNumber,vision:vision.valueAsNumber}));
+    }catch{} // El almacenamiento puede estar desactivado.
+  }
+  let preferencias;
+  try{preferencias=JSON.parse(localStorage.getItem(clave))}catch{}
+  colocar(preferencias?.derecha===true);
+  for(const control of [giro,vision]){
+    const valor=preferencias?.[control.id];
+    if(Number.isFinite(valor)&&valor>=+control.min&&valor<=+control.max)control.value=valor;
+    control.addEventListener('change',guardar);
+  }
+  lado.onclick=()=>{colocar(!root.classList.contains('derecha'));guardar()};
+  const liberarBotones=[];
+  const pantalla=el('pantalla'),pagina=document.documentElement;
+  const completa=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const entrar=pagina.requestFullscreen||pagina.webkitRequestFullscreen;
+  const salir=document.exitFullscreen||document.webkitExitFullscreen;
+  if(entrar&&salir&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){
+    function actualizarPantalla(){
+      const activa=completa();
+      pantalla.setAttribute('aria-label',activa?'Salir de pantalla completa':'Pantalla completa');
+      pantalla.innerHTML=svg(activa?'reducir':'ampliar');
+      reset();
+    }
+    actualizarPantalla();
+    pantalla.hidden=false;
+    document.addEventListener('fullscreenchange',actualizarPantalla);
+    document.addEventListener('webkitfullscreenchange',actualizarPantalla);
+    pantalla.onclick=async()=>{
+      ocultar();
+      try{
+        if(completa())await salir.call(document);
+        else await entrar.call(pagina);
+      }catch{
+        aviso.textContent='Pantalla completa no disponible';
+        aviso.hidden=false;setTimeout(ocultar,3000);
+      }
+    };
+  }
   function reset(){
     joystick=camara=null;
     x=y=dx=dy=0;
     knob.style.transform='';
     stick.classList.remove('uso');
+    liberarBotones.forEach(liberar=>liberar());
   }
   function pausa(){reset();ordenes.length=0}
   addEventListener('blur',pausa);
@@ -98,7 +155,7 @@
   };
   mirar.onpointermove=e=>{
     if(camara!==e.pointerId)return;
-    const factor=106*Number(el('giro').value)/Math.min(590,innerHeight,innerWidth);
+    const factor=106*giro.valueAsNumber/Math.min(590,innerHeight,innerWidth);
     dx+=(e.clientX-previoX)*factor;dy+=(e.clientY-previoY)*factor;
     previoX=e.clientX;previoY=e.clientY;
   };
@@ -108,6 +165,7 @@
   // Un toque en un botón puede ser el segundo dedo. No depende del clic sintético del navegador.
   function boton(obj,fn){
     let id=null;
+    liberarBotones.push(()=>{id=null;obj.classList.remove('pulsado')});
     obj.onpointerdown=e=>{if(id===null){id=e.pointerId;obj.setPointerCapture(id);obj.classList.add('pulsado')}};
     obj.onlostpointercapture=obj.onpointercancel=e=>{if(e.pointerId===id){id=null;obj.classList.remove('pulsado')}};
     obj.onpointerup=e=>{
@@ -123,6 +181,7 @@
   boton(el('plano'),()=>{pausa();dialog.hidden=false;mostrar(nivel)});
   function cerrar(){pausa();dialog.hidden=true}
   boton(el('volver'),cerrar);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.hidden)cerrar()});
   const alturas=[11.65,20.7,13.93],centros=[5.45,6.1,6.54];
   function ajustar(){
     const area=el('dibujo').parentElement;
@@ -159,7 +218,7 @@
       if(i===2){const n=dx;dx=0;return n}
       if(i===3){const n=dy;dy=0;return n}
       if(i===4)return !dialog.hidden||document.hidden?-1:ordenes.shift()||0;
-      if(i===5)return Number(el('vision').value);
+      if(i===5)return vision.valueAsNumber;
       return 0;
     },
     destino(id,piso,nombre){destinos[id]={id,piso,nombre}},

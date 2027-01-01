@@ -108,3 +108,22 @@
   #mapa h2{font-size:19px}
   #mapa .panel{padding:8px;gap:7px}
 }
+#tacto .herramientas{display:flex;align-items:center;gap:8px;pointer-events:auto}
+#tacto #pantalla{padding:0;color:var(--oro)}
+#tacto #donde{min-width:0}
+#estancia{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tacto.derecha #palanca{left:auto;right:var(--der)}
+#tacto.derecha #acciones{right:auto;left:var(--izq);justify-items:start}
+#tacto .ajustes{grid-template-columns:auto repeat(2,minmax(0,1fr));gap:12px;padding:2px 0}
+#mapa #lado{background:#ffffff10;border:1px solid #ffffff24;border-radius:12px;flex-direction:column;gap:4px;padding:0 10px;font-size:12px}
+#lado strong{display:flex;gap:6px;align-items:center;color:var(--oro)}
+#tacto #lado svg{width:17px;height:17px}
+@media(max-width:390px),(max-width:660px) and (orientation:landscape){
+  #tacto .ajustes{gap:7px}
+  .ajustes label{font-size:11px}
+  #mapa #lado{padding:0 6px}
+  #tacto #donde{padding-inline:10px}
+  #tacto #plano{padding-inline:10px}
+  #tacto .herramientas{gap:6px}
+  #estancia{font-size:13px}
+}
